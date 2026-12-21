@@ -158,6 +158,11 @@
   <div class="toggle-row"><span>Drucker</span><select id="pr-printer"></select></div>
   <div class="toggle-row" id="pr-infill-row"><span>Infill</span><select id="pr-infill"></select></div>
   <div class="toggle-row"><span>Überhänge rot zeigen</span><label class="switch"><input type="checkbox" id="tg-overhang"><i></i></label></div>
+  <h3 class="sub-h">Druckoptimierung (Regelwerk)</h3>
+  <div class="toggle-row"><span>Profil</span><select id="pr-rules"></select></div>
+  <div class="toggle-row"><span>Regel-Stellen orange zeigen</span><label class="switch"><input type="checkbox" id="tg-rules" checked><i></i></label></div>
+  <details class="rule-limits"><summary>Grenzwerte anpassen</summary><div id="pr-rule-fields"></div><button class="text-btn" id="pr-rules-reset">Profilwerte wiederherstellen</button></details>
+  <p class="hint small">Prüft nur, was der Slicer nicht selbst löst: waagrechte runde Löcher (Tropfenform), kleinste Bohrung und Stift, Wände unter einer Linie, Spiel an Fügestellen (im Export) und scharfe Innenecken. Noch nicht geprüft: Hohlräume/unzugängliche Brücken, Schrift, Gewinde.</p>
   <button class="primary wide" id="btn-export">Export für Claude</button>
   <button class="secondary wide" id="btn-step-print">Druckteile in Drucklage als STEP</button>
   <div id="pr-total"></div>
@@ -218,6 +223,7 @@
   <div class="toggle-row"><span>Verschweiß-Toleranz</span><select id="cp-tol"><option value="0.001">0,001 mm</option><option value="0.01" selected>0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.1">0,1 mm</option></select></div>
   <div class="toggle-row"><span>Selbstüberschneidung prüfen (langsam)</span><label class="switch"><input type="checkbox" id="cp-self"><i></i></label></div>
   <div class="toggle-row"><span>Fehlerstellen rot zeigen</span><label class="switch"><input type="checkbox" id="cp-marks" checked><i></i></label></div>
+  <div class="toggle-row"><span>Formfehler suchen (Grate, Mini-Stufen) <small>orange</small></span><label class="switch"><input type="checkbox" id="cp-form"><i></i></label></div>
   <div class="export-btns"><button class="primary" id="cp-fix-all">Alle mit Fehlern reparieren</button><button class="secondary" id="cp-restore-all">Alle Originale</button></div>
   <div id="cp-summary"></div>
   <ul id="cp-list"></ul>

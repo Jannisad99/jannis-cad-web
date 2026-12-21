@@ -346,3 +346,9 @@ body.no-model #btn-close-top { display: none; }
 @media (pointer: fine) { .mouse-only { display: inline; } .touch-only { display: none; } }
 @media (max-width: 380px) { .welcome-list li { grid-template-columns: 1fr; gap: 2px; } }
 #btn-help-empty { margin-top: 6px; }
+
+.pr-issues li.rule::after { content: " · Regel"; color: var(--muted); font-size: 11px; }
+.cp-issues li.form { color: #e08a00; }
+.rule-limits { margin: 4px 0 8px; font-size: 13px; }
+.rule-limits summary { cursor: pointer; color: var(--muted); padding: 6px 0; }
+.rule-limits .toggle-row input { width: 80px; text-align: right; font: inherit; padding: 4px 6px; border-radius: 6px; border: 1px solid rgba(128,128,128,.4); background: transparent; color: inherit; }
