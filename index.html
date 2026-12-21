@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#14171c">
+<title>Jannis CAD</title>
+<meta name="claude:search" content="Jannis CAD is a phone-friendly 3D CAD viewer for STEP, IGES, BREP and STL files. You open a model, colour and hide parts, explode assemblies, cut sections, check 3D-printability and export turning loops as MP4 or GIF. Dark interface with a bottom tab bar, similar to a mobile CAD Assistant.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="viewport"></div>
+
+<header id="topbar">
+  <div id="title-wrap">
+    <div id="file-name">Keine Datei geöffnet</div>
+    <div id="file-info"></div>
+    <div id="grid-badge" hidden></div>
+  </div>
+  <div class="seg variant-seg top-variant" hidden><button data-v="orig">Original</button><button data-v="rep" class="on">Repariert</button></div>
+  <button class="icon-btn" id="btn-close-top" aria-label="Ansicht leeren"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</header>
+
+<div id="fabs">
+  <button class="fab" id="fab-center" aria-label="Ansicht zentrieren (Front, 45°)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+  <button class="fab" id="fab-ortho" aria-label="Perspektive / orthografisch"></button>
+  <button class="fab" id="fab-explode" aria-label="Explosion ein/aus"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <button class="fab" id="fab-lock" aria-label="Ansicht für diese Datei sperren"></button>
+  <button class="fab" id="fab-spin" aria-label="Automatisch drehen, UI ausblenden"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6 M20 4v5h-5"/></svg></button>
+</div>
+
+<div id="spin-bar">
+  <button class="fab" id="spin-center" aria-label="Ansicht zentrieren"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+  <div class="spin-sliders">
+    <label><span class="sl-name">Drehen</span><input type="range" id="sl-spin" min="0.2" max="12" step="0.1" value="2" aria-label="Drehgeschwindigkeit"><span class="sl-val" id="v-spin"></span></label>
+    <label><span class="sl-name">Bewegung</span><input type="range" id="sl-osc" min="0.5" max="30" step="0.5" value="4" aria-label="Geschwindigkeit der Explosionsbewegung"><span class="sl-val" id="v-osc"></span></label>
+    <label><span class="sl-name">Pause 0 %</span><input type="range" id="sl-hold" min="0" max="10" step="0.1" value="0" aria-label="Haltezeit bei 0 %"><span class="sl-val" id="v-hold"></span></label>
+    <label><span class="sl-name">Zoom</span><input type="range" id="sl-zoom" min="-100" max="100" step="1" value="0" aria-label="Zoom"><span class="sl-val" id="v-zoom"></span></label>
+    <label><span class="sl-name">Hintergrund</span><input type="range" id="sl-grey" class="grey" min="0" max="100" step="1" value="12" aria-label="Hintergrund Graustufe"><span class="sl-val"></span></label>
+  </div>
+  <button class="fab" id="spin-explode" aria-label="Explosion ein/aus"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <button class="fab" id="spin-rec" aria-label="Loop als Video exportieren"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#ff5252" stroke="none"/><circle cx="12" cy="12" r="9"/></svg></button>
+  <button class="fab" id="spin-clean" aria-label="Bedienung und Raster ausblenden"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7c1.7 0 3.2-.5 4.5-1.2"/></svg></button>
+  <button class="fab" id="spin-exit" aria-label="Drehen beenden">✕</button>
+</div>
+
+<div id="selection-chip" hidden>
+  <span id="selection-name"></span>
+  <button id="sel-color">Farbe</button>
+  <button id="sel-move">Bewegung: aus</button>
+  <button id="sel-transp">Transparent</button>
+  <button id="sel-hide">Ausblenden</button>
+  <button id="sel-isolate">Isolieren</button>
+  <button id="sel-close" aria-label="Auswahl aufheben">✕</button>
+</div>
+
+<div id="measure-chip" hidden></div>
+
+<div id="empty-state">
+  <svg viewBox="0 0 24 24" class="big-icon"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg>
+  <p>STEP, IGES, BREP oder STL öffnen</p>
+  <p class="web-only drop-hint">oder Datei einfach hierher ziehen</p>
+  <button class="primary" id="btn-open-empty">Datei öffnen</button>
+  <button class="secondary" id="btn-examples-empty">Beispiele: DJI Mic 2 Case</button>
+  <button class="text-btn" id="btn-help-empty">Einführung anzeigen</button>
+  <h3 class="recent-h" hidden>Zuletzt geöffnet</h3>
+  <ul class="recent" id="recent-start"></ul>
+</div>
+
+<div id="loading" hidden>
+  <div class="spinner"></div>
+  <div id="loading-text">Lade …</div>
+</div>
+
+<nav id="bottombar">
+  <button data-action="open"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Öffnen</span></button>
+  <button data-sheet="parts"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Teile/Farben</span></button>
+  <button data-sheet="view"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z M4 7.5 12 12l8-4.5 M12 12v9"/></svg><span>Ansicht</span></button>
+  <button data-sheet="explode"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3"/></svg><span>Explosion</span></button>
+  <button data-sheet="section"><svg viewBox="0 0 24 24"><path d="M4 20 20 4 M6 6h7v7H6z M11 11h7v7h-7z"/></svg><span>Schnitt</span></button>
+  <button data-sheet="print"><svg viewBox="0 0 24 24"><path d="M6 3h12v5H6z M4 8h16v9H4z M8 14h8v7H8z"/></svg><span>Druck</span></button>
+  <button data-sheet="compiler"><svg viewBox="0 0 24 24"><path d="M8 7 3 12l5 5 M16 7l5 5-5 5 M14 4l-4 16"/></svg><span>Compiler</span></button>
+  <button data-sheet="video"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg><span>Video</span></button>
+  <button data-action="measure" id="btn-measure"><svg viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z M7 13l2 2 M10 10l2 2 M13 7l2 2"/></svg><span>Messen</span></button>
+</nav>
+
+<div id="sheet-backdrop" hidden></div>
+
+<section class="sheet" id="sheet-parts" hidden>
+  <div class="grabber"></div>
+  <div class="sheet-head"><h2>Teile &amp; Farben</h2><button class="text-btn" id="parts-show-all">Alle zeigen</button></div>
+  <ul id="parts-list"></ul>
+</section>
+
+<section class="sheet" id="sheet-view" hidden>
+  <div class="grabber"></div>
+  <div class="sheet-head"><h2>Ansicht</h2><button class="text-btn" id="btn-help-view">Einführung</button></div>
+  <div class="grid-buttons">
+    <button data-view="iso">Iso</button>
+    <button data-view="front">Vorne</button>
+    <button data-view="back">Hinten</button>
+    <button data-view="top">Oben</button>
+    <button data-view="bottom">Unten</button>
+    <button data-view="left">Links</button>
+    <button data-view="right">Rechts</button>
+    <button data-view="fit">Einpassen</button>
+  </div>
+  <div class="toggle-row"><span>Kanten</span><label class="switch"><input type="checkbox" id="tg-edges" checked><i></i></label></div>
+  <div class="toggle-row"><span>Röntgen (durchsichtig)</span><label class="switch"><input type="checkbox" id="tg-xray"><i></i></label></div>
+  <div class="toggle-row"><span>Orthografisch</span><label class="switch"><input type="checkbox" id="tg-ortho"><i></i></label></div>
+  <div class="toggle-row"><span>Hintergrund</span><select id="sel-bg"></select><input type="color" id="bg-pick" class="hidden-pick"></div>
+  <div class="slider-row"><span>Graustufe</span><input type="range" id="sl-grey2" class="grey" min="0" max="100" step="1" value="12" aria-label="Hintergrund Graustufe"></div>
+  <div class="slider-row"><span>Deckkraft Bedienung</span><input type="range" id="sl-ui-alpha" min="15" max="100" value="62"></div>
+  <div class="toggle-row"><span>Raster <small id="grid-step"></small></span><label class="switch"><input type="checkbox" id="tg-grid" checked><i></i></label></div>
+  <div class="toggle-row"><span>Qualität beim Öffnen</span>
+    <select id="sel-quality"><option value="coarse">Schnell</option><option value="normal" selected>Normal</option><option value="fine">Fein</option></select>
+  </div>
+</section>
+
+<section class="sheet" id="sheet-section" hidden>
+  <div class="grabber"></div>
+  <div class="sheet-head"><h2>Schnitt</h2><label class="switch"><input type="checkbox" id="tg-section"><i></i></label></div>
+  <div class="seg" id="section-axis">
+    <button data-axis="x">X</button><button data-axis="y">Y</button><button data-axis="z" class="on">Z</button>
+  </div>
+  <div class="slider-row"><span id="section-pos-label">Position</span><input type="range" id="sl-section" min="0" max="1000" value="500"></div>
+  <div class="toggle-row"><span>Seite umdrehen</span><label class="switch"><input type="checkbox" id="tg-section-flip"><i></i></label></div>
+</section>
+
+<input type="file" id="file-input" accept=".step,.stp,.iges,.igs,.brep,.brp,.stl,application/octet-stream,*/*" hidden>
+
+<section class="sheet" id="sheet-open" hidden>
+  <div class="grabber"></div>
+  <div class="sheet-head"><h2>Öffnen</h2></div>
+  <div class="export-btns">
+    <button class="primary" id="btn-open-file">Datei wählen …</button>
+    <button class="secondary" id="btn-open-examples" style="grid-column: 1 / -1">Beispiele: DJI Mic 2 Case</button>
+    <button class="secondary danger" id="btn-close-file" style="grid-column: 1 / -1">Ansicht leeren (Datei schließen)</button>
+  </div>
+  <h3 class="recent-h" hidden>Zuletzt geöffnet</h3>
+  <ul class="recent" id="recent-open"></ul>
+</section>
+
+<section class="sheet" id="sheet-examples" hidden>
+  <div class="grabber"></div>
+  <div class="sheet-head"><h2>Beispiele aus „DJI Mic 2 Case“</h2></div>
+  <ul id="examples-list"></ul>
+</section>
+
+<section class="sheet" id="sheet-print" hidden>
+  <div class="grabber"></div>
+  <div class="sheet-head"><h2>3D-Druck &amp; Prüfung</h2></div>
+  <div class="seg variant-seg" hidden><button data-v="orig">Original</button><button data-v="rep" class="on">Repariert</button></div>
+  <div class="toggle-row"><span>Material</span><select id="pr-material"></select></div>
+  <div class="toggle-row"><span>Drucker</span><select id="pr-printer"></select></div>
+  <div class="toggle-row" id="pr-infill-row"><span>Infill</span><select id="pr-infill"></select></div>
+  <div class="toggle-row"><span>Überhänge rot zeigen</span><label class="switch"><input type="checkbox" id="tg-overhang"><i></i></label></div>
+  <button class="primary wide" id="btn-export">Export für Claude</button>
+  <button class="secondary wide" id="btn-step-print">Druckteile in Drucklage als STEP</button>
+  <div id="pr-total"></div>
+  <div id="pr-geo"></div>
+  <ul id="pr-parts"></ul>
+  <p class="hint small">Schätzung für sichtbare Teile in der Lage wie im Modell (Z oben). Genaue Werte liefert der Slicer. „Drucklage als STEP“ dreht jedes Druckteil in die empfohlene Ausrichtung, legt es auf Z = 0 und reiht die Teile mit 6 mm Abstand auf; Zukaufteile und ausgeblendete Teile bleiben weg.</p>
+</section>
+
+<section class="sheet" id="sheet-export" hidden>
+  <div class="grabber"></div>
+  <div class="sheet-head"><h2>Auswertung exportieren</h2></div>
+  <p class="hint">Enthält eine priorisierte Korrekturliste mit Ort (Fläche, Koordinaten), Ist- und Sollwerten, einen Auftrag für Claude und alle Messwerte als JSON (Schema @2). <b>Hänge beim Senden an Claude die STEP-Datei mit an</b>, sonst kann das Modell nicht geändert werden.</p>
+  <div class="export-btns">
+    <button class="primary" id="ex-share">Teilen … (z. B. an Claude)</button>
+    <button class="secondary" id="ex-copy">Kopieren</button>
+    <button class="secondary" id="ex-save-md">Speichern als .md</button>
+    <button class="secondary" id="ex-save-json">Speichern als .json</button>
+  </div>
+  <pre id="export-preview"></pre>
+</section>
+
+<section class="sheet" id="sheet-explode" hidden>
+  <div class="grabber"></div>
+  <div class="sheet-head"><h2>Explosion</h2><button class="text-btn" id="explode-reset">Alle automatisch</button></div>
+  <div class="slider-row"><span>Weite</span><input type="range" id="sl-explode2" min="0" max="100" value="0"></div>
+  <ul id="explode-list"></ul>
+</section>
+
+<section class="sheet" id="sheet-video" hidden>
+  <div class="grabber"></div>
+  <div class="sheet-head"><h2>Video</h2><button class="text-btn" id="rec-preview">Vorschau</button></div>
+  <div class="seg" id="rec-format"><button data-f="mp4" class="on">MP4 (60 fps)</button><button data-f="gif">GIF</button></div>
+  <div class="toggle-row"><span>Größe</span><select id="rec-size"></select></div>
+  <div class="toggle-row"><span>Raster im Video</span><label class="switch"><input type="checkbox" id="rec-grid"><i></i></label></div>
+  <div class="seg" id="rec-mode"><button data-m="loop" class="on">Loop (nahtlos)</button><button data-m="free">Freie Länge</button></div>
+  <div class="slider-row" id="rec-len-row" hidden><span>Länge</span><input type="range" id="rec-seconds" min="1" max="120" step="1" value="10"><b class="sl-out" id="v-seconds"></b></div>
+  <div class="toggle-row"><span>Kamera dreht sich</span><label class="switch"><input type="checkbox" id="rec-rotate" checked><i></i></label></div>
+  <div class="slider-row"><span>Drehen</span><input type="range" id="sl-spin2" min="0.2" max="12" step="0.1" value="2"><b class="sl-out" id="v-spin2"></b></div>
+  <div class="slider-row"><span>Bewegung</span><input type="range" id="sl-osc2" min="0.5" max="30" step="0.5" value="4"><b class="sl-out" id="v-osc2"></b></div>
+  <div class="slider-row"><span>Pause 0 %</span><input type="range" id="sl-hold2" min="0" max="10" step="0.1" value="0"><b class="sl-out" id="v-hold2"></b></div>
+  <p class="hint" id="rec-meta"></p>
+  <button class="primary wide" id="rec-start">Rendern</button>
+  <div id="rec-progress" hidden><div class="rec-track"><div id="rec-bar"></div></div><p class="hint" id="rec-label"></p><button class="secondary wide" id="rec-cancel">Abbrechen</button></div>
+  <div id="rec-done" hidden>
+    <p class="hint" id="rec-done-meta"></p>
+    <div class="export-btns"><button class="primary" id="rec-save">Speichern …</button><button class="secondary" id="rec-share" style="grid-column: 1 / -1">Teilen …</button></div>
+  </div>
+  <p class="hint small">Bewegte Teile stellst du im Reiter Explosion unter „Bewegung“ ein. Gerendert wird ab der aktuellen Kameraposition.</p>
+</section>
+
+<section class="sheet" id="sheet-compiler" hidden>
+  <div class="grabber"></div>
+  <div class="sheet-head"><h2>Compiler</h2><button class="text-btn" id="cp-check">Prüfen</button></div>
+  <div class="seg variant-seg" hidden><button data-v="orig">Original</button><button data-v="rep" class="on">Repariert</button></div>
+  <p class="hint">Prüft jedes Einzelteil als Dreiecksnetz auf Fehler, die beim Slicen und Drucken stören, und repariert es auf Wunsch mit dem Skript unten. Das Ergebnis speicherst du als STEP, 3MF oder STL oder liest es gleich neu ein. Oben schaltest du zwischen Original und Repariert um. Die Originaldatei bleibt unverändert.</p>
+  <h3 class="sub-h">Reparatur-Skript</h3>
+  <ul id="cp-steps" class="cp-steps"></ul>
+  <div class="toggle-row"><span>Verschweiß-Toleranz</span><select id="cp-tol"><option value="0.001">0,001 mm</option><option value="0.01" selected>0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.1">0,1 mm</option></select></div>
+  <div class="toggle-row"><span>Selbstüberschneidung prüfen (langsam)</span><label class="switch"><input type="checkbox" id="cp-self"><i></i></label></div>
+  <div class="toggle-row"><span>Fehlerstellen rot zeigen</span><label class="switch"><input type="checkbox" id="cp-marks" checked><i></i></label></div>
+  <div class="export-btns"><button class="primary" id="cp-fix-all">Alle mit Fehlern reparieren</button><button class="secondary" id="cp-restore-all">Alle Originale</button></div>
+  <div id="cp-summary"></div>
+  <ul id="cp-list"></ul>
+  <h3 class="sub-h">Protokoll</h3>
+  <pre id="cp-log">Noch nichts repariert.</pre>
+  <h3 class="sub-h">Export (sichtbare Teile, repariert wo vorhanden)</h3>
+  <div class="export-btns"><button class="primary" id="cp-step">Als STEP speichern</button><button class="secondary" id="cp-reload">STEP schreiben und neu einlesen</button><button class="secondary" id="cp-3mf">Als 3MF speichern</button><button class="secondary" id="cp-stl">Als STL speichern</button></div>
+  <div class="export-btns"><button class="secondary" id="cp-claude">Export für Claude (Compiler-Auswertung)</button></div>
+  <p class="hint">Erzeugt eine Markdown-Datei mit allen Fehlern, ihren Orten in mm und dem Reparaturprotokoll. Häng beim Senden an Claude die Original-STEP mit an.</p>
+  <p class="hint small">STEP aus dem Compiler ist facettiert: jedes Dreieck wird eine ebene Fläche. CAD-Programme öffnen sie als Volumenkörper, Rundungen sind aber keine echten Zylinder mehr. Namen und Farben bleiben erhalten.</p>
+</section>
+
+<div id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welcome-h">
+  <div class="welcome-card">
+    <svg viewBox="0 0 24 24" class="welcome-logo"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg>
+    <h2 id="welcome-h">Willkommen bei Jannis CAD</h2>
+    <p class="welcome-lead">Dein CAD-Viewer für Handy und PC: STEP, IGES, BREP und STL öffnen, Teile untersuchen, für den 3D-Druck prüfen und reparieren und als Video zeigen. Alles läuft auf deinem Gerät, nichts wird hochgeladen.</p>
+    <ul class="welcome-list">
+      <li><b>Öffnen</b><span>Datei wählen, zuletzt geöffnete Dateien oder Beispiele. Am PC kannst du Dateien auch ins Fenster ziehen. Das ✕ oben rechts leert die Ansicht.</span></li>
+      <li><b>Teile/Farben</b><span>Baugruppen als Baum, Farbe pro Teil, ein- und ausblenden, transparent schalten. Tippst du ein Teil im Modell an, erscheint ein Menü.</span></li>
+      <li><b>Ansicht</b><span>Standardansichten, Kanten, Röntgen, Hintergrund und Raster. Die runden Knöpfe links: Ansicht zentrieren, 2D/3D, Explosion an/aus, Ansicht für diese Datei sperren (merkt Farben, Kamera, Explosion) und Drehansicht.</span></li>
+      <li><b>Explosion</b><span>Weite einstellen, pro Teil Auto, X, Y, Z (kombinierbar) oder Fixiert. Mit „Bewegung“ fährt ein Teil in der Drehansicht hin und her. Baugruppen lassen sich trennen.</span></li>
+      <li><b>Schnitt</b><span>Das Modell entlang X, Y oder Z aufschneiden und hineinsehen.</span></li>
+      <li><b>Druck</b><span>Drucker und Material wählen: Außenmaße, Gewicht, Wandstärken, Überhänge, Auflage und Passungen zwischen Teilen. „Export für Claude“ erzeugt eine Korrekturliste. Häng die STEP-Datei mit an.</span></li>
+      <li><b>Compiler</b><span>Prüft jedes Teil auf Netzfehler und repariert sie per Skript. Du kannst zwischen Original und Repariert umschalten. Speichern als STEP, 3MF oder STL, oder gleich neu einlesen.</span></li>
+      <li><b>Video</b><span>Drehansicht als nahtloser Loop oder in freier Länge, als MP4 mit 60 fps oder als GIF.</span></li>
+      <li><b>Messen</b><span>Zwei Punkte antippen und den Abstand ablesen.</span></li>
+    </ul>
+    <p class="welcome-tip"><b>Bedienung:</b> <span class="touch-only">ein Finger dreht, zwei Finger zoomen und verschieben, die Zurück-Taste schließt Menüs.</span><span class="mouse-only">linke Maustaste dreht, rechte verschiebt, das Mausrad zoomt. Esc schließt Menüs, Strg+O öffnet eine Datei, F11 schaltet auf Vollbild.</span></p>
+    <button class="primary wide" id="welcome-ok">Los geht’s</button>
+    <p class="welcome-foot">Diese Einführung findest du jederzeit unter Ansicht → Einführung.</p>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+Jannis CAD – Web-App (Version 0.9.5)
+
+Gleiche App wie die APK, läuft in Chrome, Edge, Firefox und Safari (Handy und PC).
+Wichtig: Die Seite braucht einen Webserver; index.html per Doppelklick geht nicht,
+weil der Browser dann den STEP-Leser (WebAssembly) blockiert.
+
+A) Am PC ausprobieren
+   Im entpackten Ordner:  python -m http.server 8000
+   Dann im Browser:       http://localhost:8000
+
+B) Online stellen (dann auch auf dem Handy, offline-fähig und als App installierbar)
+   Ordner auf einen beliebigen HTTPS-Webspace laden, z. B. Netlify Drop
+   (app.netlify.com/drop, Ordner ins Fenster ziehen) oder GitHub Pages.
+   Auf dem Handy dann im Browser-Menü "Zum Startbildschirm hinzufügen".
+
+Unterschiede zur APK: Dateien öffnest du über "Datei öffnen" oder per Drag & Drop,
+Videos und Auswertungen werden als normaler Download gespeichert, Esc = Zurück.
+MP4-Export braucht einen Browser mit WebCodecs (Chrome, Edge, Safari ab 17); sonst GIF.
