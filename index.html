@@ -248,6 +248,11 @@
   <div class="toggle-row"><span>Selbstüberschneidung prüfen (langsam)</span><label class="switch"><input type="checkbox" id="cp-self"><i></i></label></div>
   <div class="toggle-row"><span>Fehlerstellen rot zeigen</span><label class="switch"><input type="checkbox" id="cp-marks" checked><i></i></label></div>
   <div class="toggle-row"><span>Formfehler suchen (Grate, Mini-Stufen, Beulen) <small>orange</small></span><label class="switch"><input type="checkbox" id="cp-form"><i></i></label></div>
+  <div id="cp-smooth" class="sm-box" hidden>
+    <div class="toggle-row"><span>Glätt-Stärke <small id="sm-strength-v">100 %</small></span><input type="range" id="sm-strength" min="10" max="100" step="10" value="100"></div>
+    <div class="export-btns"><button class="primary" id="sm-apply">Ausgewählte glätten</button><button class="secondary" id="sm-all">Alle Formfehler glätten</button><button class="secondary" id="sm-undo">Rückgängig</button></div>
+    <p class="hint small">Glätten legt Mini-Stufen und Nähte bündig, zieht schmale Streifen zu einer Kante zusammen, gibt spitzen Graten eine kleine Fase (bei 100 % etwa 0,4 mm breit) und bringt Beulen auf die Rundung zurück. Die Stärke wirkt auf Stufen, Beulen und Fasen. Mit „Vorschau“ am Teil vergleichst du Vorher und Nachher. Danach ist das Teil nur noch ein Netz: Der Drucklage-Export schreibt es facettiert. Rückgängig geht hier oder im Editor.</p>
+  </div>
   <div class="export-btns"><button class="primary" id="cp-fix-all">Alle mit Fehlern reparieren</button><button class="secondary" id="cp-restore-all">Alle Originale</button></div>
   <div id="cp-summary"></div>
   <ul id="cp-list"></ul>

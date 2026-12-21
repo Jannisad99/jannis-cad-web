@@ -376,3 +376,14 @@ body.no-model #btn-close-top { display: none; }
 .pr-issues li.rule.grp::after { content: none; }
 .pr-group-head::after { content: " · Regel"; color: var(--muted); font-size: 11px; font-weight: 400; }
 .pr-places li::marker { color: var(--muted); }
+/* auto smoothing (compiler) */
+.sm-box { border: 1px solid rgba(255, 149, 0, .35); border-radius: 12px; padding: 6px 10px 2px; margin: 6px 0 10px; }
+.sm-box input[type=range] { width: 50%; }
+.cp-issues li.form { display: block; }
+.cp-issues li.form .sm-pick { margin: 0 6px 0 0; vertical-align: -2px; accent-color: #ff9500; }
+.cp-issues li.form.jump { cursor: pointer; }
+.sm-res.ok { color: #34c759; }
+.sm-res.warn { color: #ff9500; }
+.sm-seg { display: inline-flex; margin: 0 6px 0 0; padding: 2px; vertical-align: middle; }
+.sm-seg button { padding: 4px 10px; font-size: 12px; }
+li.sm-sum { font-size: 12px; }
