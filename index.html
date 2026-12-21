@@ -260,14 +260,14 @@
   <div class="grabber"></div>
   <div class="sheet-head"><h2>Compiler</h2><button class="text-btn" id="cp-check">Prüfen</button></div>
   <div class="seg variant-seg ed-only" hidden><button data-v="orig">Original</button><button data-v="rep" class="on">Repariert</button></div>
-  <p class="hint vw-only">Prüft jedes Einzelteil als Dreiecksnetz auf Fehler, die beim Slicen und Drucken stören, und auf Wunsch auf Formfehler (Grate, Stufen, Beulen, Details unter 0,4 mm, Rundungen nach unten). Hier wird nur geprüft und markiert. Reparieren und Vereinfachen machst du im Editor-Bereich.</p>
+  <p class="hint vw-only">Prüft jedes Einzelteil als Dreiecksnetz auf Fehler, die beim Slicen und Drucken stören, und auf Wunsch auf Formfehler (Grate, Stufen, Beulen, Details unter 0,4 mm, Rundungen nach unten, nur halb angeschnittene Hohlräume). Hier wird nur geprüft und markiert. Reparieren und Vereinfachen machst du im Editor-Bereich.</p>
   <p class="hint ed-only">Prüft jedes Einzelteil als Dreiecksnetz auf Fehler, die beim Slicen und Drucken stören, und repariert es auf Wunsch mit dem Skript unten. Das Ergebnis speicherst du als STEP, 3MF oder STL oder liest es gleich neu ein. Oben schaltest du zwischen Original und Repariert um. Die Originaldatei bleibt unverändert.</p>
   <h3 class="sub-h ed-only">Reparatur-Skript</h3>
   <ul id="cp-steps" class="cp-steps ed-only"></ul>
   <div class="toggle-row"><span>Verschweiß-Toleranz</span><select id="cp-tol"><option value="0.001">0,001 mm</option><option value="0.01" selected>0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.1">0,1 mm</option></select></div>
   <div class="toggle-row"><span>Selbstüberschneidung prüfen (langsam)</span><label class="switch"><input type="checkbox" id="cp-self"><i></i></label></div>
   <div class="toggle-row"><span>Fehlerstellen rot zeigen</span><label class="switch"><input type="checkbox" id="cp-marks" checked><i></i></label></div>
-  <div class="toggle-row"><span>Formfehler suchen (Grate, Stufen, Beulen, alles unter 0,4 mm, Rundungen nach unten) <small>orange</small></span><label class="switch"><input type="checkbox" id="cp-form"><i></i></label></div>
+  <div class="toggle-row"><span>Formfehler suchen (Grate, Stufen, Beulen, alles unter 0,4 mm, Rundungen nach unten, halb angeschnittene Hohlräume) <small>orange</small></span><label class="switch"><input type="checkbox" id="cp-form"><i></i></label></div>
   <div class="export-btns vw-only"><button class="secondary" id="cp-to-editor" style="grid-column: 1 / -1">Im Editor reparieren oder für den Druck vereinfachen</button></div>
   <div class="export-btns ed-only"><button class="secondary" id="cp-to-wizard" style="grid-column: 1 / -1">Formfehler Stelle für Stelle vereinfachen …</button></div>
   <div class="export-btns ed-only"><button class="primary" id="cp-fix-all">Alle mit Fehlern reparieren</button><button class="secondary" id="cp-restore-all">Alle Originale</button></div>
@@ -297,7 +297,7 @@
       <li><b>Druck</b><span>Drucker und Material wählen: Außenmaße, Gewicht, Wandstärken, Überhänge, Auflage und Passungen zwischen Teilen. „Export für Claude“ erzeugt eine Korrekturliste. Häng die STEP-Datei mit an.</span></li>
       <li><b>Compiler</b><span>Prüft jedes Teil auf Netzfehler und repariert sie per Skript. Du kannst zwischen Original und Repariert umschalten. Speichern als STEP, 3MF oder STL, oder gleich neu einlesen.</span></li>
       <li><b>Bearbeiten</b><span>(Editor) Teile verschieben und drehen, Bohrungen, Stifte und Quader hinzufügen oder abziehen. Rückgängig jederzeit, speichern als STEP oder STL.</span></li>
-      <li><b>Vereinfachen</b><span>(Editor) Geht Grate, Mini-Stufen, Beulen, Stellen unter 0,4 mm und Rundungen nach unten Stelle für Stelle durch. Du entscheidest je Stelle, mit Vorschau.</span></li>
+      <li><b>Vereinfachen</b><span>(Editor) Geht Grate, Mini-Stufen, Beulen, Stellen unter 0,4 mm, Rundungen nach unten und Hohlräume, die sich nur teilweise anschneiden, Stelle für Stelle durch. Du entscheidest je Stelle, mit Vorschau.</span></li>
       <li><b>Video</b><span>Drehansicht als nahtloser Loop oder in freier Länge, als MP4 mit 60 fps oder als GIF.</span></li>
       <li><b>Messen</b><span>Zwei Punkte antippen und den Abstand ablesen.</span></li>
     </ul>
