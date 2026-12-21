@@ -1,4 +1,4 @@
-Jannis CAD – Web-App (Version 0.9.5)
+Jannis CAD – Web-App (Version 0.9.6)
 
 Gleiche App wie die APK, läuft in Chrome, Edge, Firefox und Safari (Handy und PC).
 Wichtig: Die Seite braucht einen Webserver; index.html per Doppelklick geht nicht,
