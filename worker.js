@@ -1,5 +1,6 @@
 /* Parses STEP / IGES / BREP files with OpenCascade (occt-import-js) off the UI thread. */
 importScripts('occt-import-js.js');
+try { importScripts('normals.js'); } catch (e) { /* shading stays as read */ }
 
 let occtPromise = null;
 function getOcct() {
@@ -9,8 +10,13 @@ function getOcct() {
   return occtPromise;
 }
 
+function meshOf(m) {
+  return { position: new Float32Array(m.attributes.position.array), normal: m.attributes.normal ? new Float32Array(m.attributes.normal.array) : null, index: new Uint32Array(m.index.array), faces: m.brep_faces || [] };
+}
+
 onmessage = async (ev) => {
-  const { id, format, buffer, quality } = ev.data;
+  const { id, format, buffer, quality, refine } = ev.data;
+  let coarse = null;
   try {
     const occt = await getOcct();
     const params = {
@@ -24,6 +30,7 @@ onmessage = async (ev) => {
       postMessage({ id, error: 'Datei konnte nicht gelesen werden.' });
       return;
     }
+    if (refine && self.refineNormals) coarse = result.meshes.map(meshOf);
     // Convert to typed arrays so the transfer back is cheap.
     const transfer = [];
     for (const m of result.meshes) {
@@ -40,6 +47,13 @@ onmessage = async (ev) => {
       transfer.push(idx.buffer);
     }
     postMessage({ id, result }, transfer);
+    if (!coarse) return;
+    // the model is on screen; now the exact shading normals from a finer reading
+    try {
+      const fine = occt.ReadFile(format, new Uint8Array(buffer), { ...params, angularDeflection: self.FINE_ANGLE });
+      const normals = fine && fine.success ? self.refineNormals(coarse, fine.meshes.map(meshOf)) : null;
+      postMessage({ id, normals }, (normals || []).filter(Boolean).map((n) => n.buffer));
+    } catch (e) { postMessage({ id, normals: null }); }
   } catch (e) {
     postMessage({ id, error: String((e && e.message) || e) });
   }
