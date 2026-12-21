@@ -235,6 +235,11 @@
   <div class="ed-xyz"><label>X<input type="number" step="0.5" id="ed-ax"></label><label>Y<input type="number" step="0.5" id="ed-ay"></label><label>Z<input type="number" step="0.5" id="ed-az"></label></div>
   <div class="export-btns"><button class="secondary" id="ed-pick">Punkt im Modell antippen</button><button class="primary" id="ed-apply">Ausführen</button></div>
   <p class="hint small">Der Punkt liegt auf der Fläche, die Richtung zeigt aus ihr heraus: Abziehen bohrt hinein, Hinzufügen baut nach außen. Die orange Vorschau zeigt das Werkzeug. Verschieben und Drehen behalten die echten CAD-Flächen (Drucklage-Export), Bohrung und Quader rechnen am Dreiecksnetz – das Teil wird danach als Netz exportiert.</p>
+  <h3 class="sub-h">Kanten runden oder anfasen</h3>
+  <div class="seg" id="er-kind"><button data-r="round" class="on">Rundung</button><button data-r="chamfer">Fase</button></div>
+  <div class="ed-row"><label><span id="er-size-l">Radius</span><input type="number" step="0.1" min="0.1" id="er-size" value="1"> mm</label><span class="hint small" id="er-count">Keine Kante gewählt</span></div>
+  <div class="export-btns"><button class="secondary" id="er-pick">Kanten antippen</button><button class="secondary" id="er-face">Alle Kanten einer Fläche</button><button class="secondary" id="er-clear">Auswahl leeren</button><button class="primary" id="er-apply">Ausführen</button></div>
+  <p class="hint small">Nur gerade Kanten zwischen zwei ebenen Flächen. Tippe nahe an eine Kante, um sie zu wählen oder wieder abzuwählen, oder auf eine Fläche, um alle ihre geraden Kanten zu nehmen. Gewählte Kanten sind blau, die orange Vorschau zeigt, was weggenommen (Außenkante) oder aufgefüllt (Innenkante) wird. Bei der Fase ist das Maß die Länge auf beiden Flächen. Das Teil wird danach als Netz exportiert.</p>
   <div class="export-btns"><button class="secondary" id="ed-save">Als STEP speichern</button><button class="secondary" id="ed-save-stl">Als STL speichern</button><button class="secondary danger" id="ed-reset" style="grid-column: 1 / -1">Alle Änderungen verwerfen</button></div>
   <pre id="ed-log">Noch nichts geändert.</pre>
 </section>
