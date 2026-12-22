@@ -434,3 +434,43 @@ body.mode-editor #bottombar { box-shadow: inset 0 2px 0 rgba(255,149,0,.55); }
 .jump-on { background: rgba(255,149,0,.16); border-radius: 8px; box-shadow: 0 0 0 4px rgba(255,149,0,.16); }
 /* on a phone the wizard leaves the upper part to the model */
 @media (max-width: 899px) { #sheet-simplify { max-height: 56vh; } }
+
+/* ---- 0.9.19: tidier interface – few things at once, the rest folded */
+#file-info { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#grid-badge { display: none; } /* the grid step is shown under Ansicht */
+#fabs:not(.open) .fab:not(#fab-center):not(#fab-more):not(.on) { display: none; }
+#bottombar { overflow: visible; justify-content: space-around; }
+#bottombar button { flex: 1 1 0; font-size: 11px; }
+@media (min-width: 900px) { body.web #bottombar { width: 620px; } }
+#measure-chip { display: flex; align-items: center; gap: 8px; }
+#measure-text { flex: 1; min-width: 0; }
+#measure-close { width: 44px; height: 44px; flex: none; }
+.more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 12px; }
+.more-grid button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 4px; border-radius: 14px; background: rgba(50,58,70,var(--ui-alpha)); font-size: 13px; min-height: 76px; }
+.more-grid button.on { color: var(--accent); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.pair button { min-width: 0; padding: 14px 8px; }
+button:disabled { opacity: .4; }
+.fold { border-top: 1px solid rgba(255,255,255,.08); margin-top: 8px; }
+.fold summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; font-size: 14px; color: var(--muted); list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after { content: '⌄'; flex: none; }
+.fold[open] > summary::after { content: '⌃'; }
+.fold summary > span:first-child { flex: 1; }
+.fold-val { font-size: 13px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fold .toggle-row:first-of-type { border-top: 0; }
+.row-note { display: block; font-size: 12px; color: var(--muted); }
+.ed-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 4px 0 12px; }
+.ed-tools button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 2px 8px; border-radius: 14px; background: rgba(50,58,70,var(--ui-alpha)); color: var(--muted); font-size: 12px; min-height: 60px; }
+.ed-tools button.on { color: #ffb14d; background: rgba(255,149,0,.18); outline: 1.5px solid #ff9500; }
+.ed-pane[hidden], #wz-more[hidden], .wz-opts[hidden] { display: none; }
+.ed-pane .hint.small:first-child { margin-top: 0; }
+.wz-card { border: 0; padding: 0; margin: 0; }
+.wz-card .wz-prog { align-items: center; }
+#wz-wide { color: var(--accent); font-size: 12px; padding: 6px 0 6px 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wz-card .hint.small { margin: 6px 0; }
+.wz-foot { display: flex; justify-content: space-between; margin-top: 6px; }
+.wz-foot button { min-height: 44px; padding: 0 4px; font-size: 14px; color: var(--muted); }
+@media (max-width: 899px) { #bottombar button { flex: 1 1 auto; padding: 8px 2px; font-size: 10.5px; } }
+#er-clear, #cp-restore-all { grid-column: 1 / -1; }
+#sheet-compiler .toggle-row + .export-btns { margin: 8px 0; }
