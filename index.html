@@ -173,7 +173,7 @@
 <section class="sheet" id="sheet-print" hidden>
   <div class="grabber"></div>
   <div class="sheet-head"><h2>Prüfen</h2></div>
-  <div class="seg check-seg"><button data-sheet="print" class="on">Druck</button><button data-sheet="compiler">Compiler</button></div>
+  <div class="seg check-seg"><button data-sheet="print" class="on">Druck</button><button data-sheet="layers">Schichten</button><button data-sheet="compiler">Compiler</button></div>
   <div class="seg variant-seg" hidden><button data-v="orig">Original</button><button data-v="rep" class="on">Repariert</button></div>
   <details class="fold"><summary><span>Einstellungen</span><span id="pr-set-sum" class="fold-val"></span></summary>
   <div class="toggle-row"><span>Material</span><select id="pr-material"></select></div>
@@ -193,6 +193,29 @@
   <p class="hint small">Prüft nur, was der Slicer nicht selbst löst: waagrechte runde Löcher (Tropfenform), kleinste Bohrung und Stift, Wände unter einer Linie, Spiel an Fügestellen (im Export), scharfe Innenecken, Überhänge und Brücken in Hohlräumen (Stützen nicht entfernbar), Schrift/Prägung (Strichbreite, Tiefe) und modellierte Gewinde unter M5. Lage wie im Modell, Z = oben.</p>
   <p class="hint small">Schätzung für sichtbare Teile in der Lage wie im Modell (Z oben). Genaue Werte liefert der Slicer. „Drucklage als STEP“ dreht jedes Druckteil in die empfohlene Ausrichtung (wenig Stützen, viel Auflage, nicht hoch und schmal), legt es auf Z = 0 und reiht die Teile mit 6 mm Abstand auf; Zukaufteile und ausgeblendete Teile bleiben weg. Aus einer STEP-Datei werden die echten CAD-Flächen übernommen, sonst das Dreiecksnetz.</p>
   </details>
+</section>
+
+<section class="sheet" id="sheet-layers" hidden>
+  <div class="grabber"></div>
+  <div class="seg check-seg"><button data-sheet="print">Druck</button><button data-sheet="layers" class="on">Schichten</button><button data-sheet="compiler">Compiler</button></div>
+  <div class="toggle-row" id="ly-part-row"><span>Teil</span><select id="ly-part"></select></div>
+  <p class="hint" id="ly-wait" role="status"></p>
+  <div id="ly-body" hidden>
+    <div id="ly-cmp" hidden><div class="seg"><button data-v="was">Original<b></b></button><button data-v="now" class="on">Geändert<b></b></button></div><p class="hint small">Wand in der Luft, ganzes Teil</p></div>
+    <div class="ly-head" id="ly-n"></div>
+    <input type="range" id="ly-sl" min="0" max="1" value="0" aria-label="Schicht">
+    <p id="ly-here"></p>
+    <div class="ly-btns"><button id="ly-prev">‹ Rot</button><button id="ly-play">Abspielen</button><button id="ly-next">Rot ›</button></div>
+    <p class="ly-legend"><span class="air">in der Luft</span><span class="weak">unter halb gestützt</span><span class="free" id="ly-free">Decke frei gespannt</span></p>
+    <p class="hint small">Zeigt nur, was aufliegt. Verzug, Haftung und Durchhängen werden nicht simuliert.</p>
+    <details class="fold"><summary><span>Einstellungen und Erklärung</span></summary>
+    <div class="toggle-row"><span>Schichthöhe</span><select id="ly-h"><option value="0.12">0,12 mm</option><option value="0.16">0,16 mm</option><option value="0.2">0,20 mm</option><option value="0.24">0,24 mm</option><option value="0.28">0,28 mm</option></select></div>
+    <div class="toggle-row"><span>Lage</span><select id="ly-turn"><option value="best">Empfohlene Drucklage</option><option value="model">Wie im Modell</option></select></div>
+    <p class="hint small" id="ly-total"></p>
+    <p class="hint small" id="ly-open" hidden>Das Netz dieses Teils hat Lücken, einzelne Schichten können falsch aussehen. Zuerst unter „Compiler“ reparieren.</p>
+    <p class="hint small">Eigene Berechnung ohne Slicer, für eine 0,4-mm-Düse mit 0,42 mm breiter Außenwand. Jede Außenwandlinie wird mit der Schicht darunter verglichen, die als voll gefüllt gilt. Stützen sind nicht eingerechnet: Rote Stellen brauchen Stützen, eine Fase oder eine andere Lage. Genaue Druckbahnen zeigt der Slicer.</p>
+    </details>
+  </div>
 </section>
 
 <section class="sheet" id="sheet-export" hidden>
@@ -288,7 +311,7 @@
     <div class="toggle-row"><span>Teile</span><select id="wz-part"></select></div>
     <h3 class="sub-h">Entscheidungen</h3>
     <ul id="wz-hist" class="wz-hist"></ul>
-    <h3 class="sub-h" id="wz-man-h" hidden>Nicht automatisch machbar</h3>
+    <h3 class="sub-h" id="wz-man-h" hidden>Hinweise und nicht automatisch Machbares</h3>
     <ul id="wz-man" class="wz-hist"></ul>
     <button class="secondary wide" id="wz-scan">Übersprungene noch mal zeigen</button>
     <p class="hint small">Nichts wird automatisch geändert. Übersprungene Stellen bleiben, wie sie sind. „Unten“ ist die aktuelle Lage (Z nach oben).</p>
@@ -306,7 +329,7 @@
 <section class="sheet" id="sheet-compiler" hidden>
   <div class="grabber"></div>
   <div class="sheet-head"><h2>Prüfen</h2><button class="text-btn" id="cp-check">Neu prüfen</button></div>
-  <div class="seg check-seg"><button data-sheet="print">Druck</button><button data-sheet="compiler" class="on">Compiler</button></div>
+  <div class="seg check-seg"><button data-sheet="print">Druck</button><button data-sheet="layers">Schichten</button><button data-sheet="compiler" class="on">Compiler</button></div>
   <div class="seg variant-seg ed-only" hidden><button data-v="orig">Original</button><button data-v="rep" class="on">Repariert</button></div>
   <div class="toggle-row"><span>Auch Formfehler suchen<small class="row-note">Grate, Stufen, Beulen, alles unter 0,4 mm, Rundungen nach unten</small></span><label class="switch"><input type="checkbox" id="cp-form"><i></i></label></div>
   <div class="export-btns vw-only"><button class="secondary" id="cp-to-editor" style="grid-column: 1 / -1">Im Editor reparieren …</button></div>
@@ -346,9 +369,10 @@
       <li><b>Explosion</b><span>Weite einstellen, pro Teil Auto, X, Y, Z (kombinierbar) oder Fixiert. Mit „Bewegung“ fährt ein Teil in der Drehansicht hin und her. Baugruppen lassen sich trennen.</span></li>
       <li><b>Schnitt</b><span>(Mehr) Das Modell entlang X, Y oder Z aufschneiden und hineinsehen.</span></li>
       <li><b>Prüfen: Druck</b><span>Drucker und Material wählen: Außenmaße, Gewicht, Wandstärken, Überhänge, Auflage und Passungen zwischen Teilen. „Export für Claude“ erzeugt eine Korrekturliste. Häng die STEP-Datei mit an.</span></li>
+      <li><b>Prüfen: Schichten</b><span>Fährt das Teil Schicht für Schicht durch. Rot sind Wände, die in der Luft beginnen. Nach dem Vereinfachen kannst du mit dem Original vergleichen.</span></li>
       <li><b>Prüfen: Compiler</b><span>Findet Netzfehler und repariert sie im Editor per Skript. Du kannst zwischen Original und Repariert umschalten.</span></li>
       <li><b>Bearbeiten</b><span>(Editor) Teile verschieben und drehen, Bohrungen, Stifte und Quader hinzufügen oder abziehen. Kanten runden oder anfasen. Rückgängig jederzeit.</span></li>
-      <li><b>Vereinfachen</b><span>(Editor) Geht Grate, Mini-Stufen, Beulen, Stellen unter 0,4 mm, Rundungen nach unten und Hohlräume, die sich nur teilweise anschneiden, Stelle für Stelle durch. Du entscheidest je Stelle, mit Vorschau.</span></li>
+      <li><b>Vereinfachen</b><span>(Editor) Geht Mini-Stufen, Beulen, Stellen unter 0,4 mm, Rundungen nach unten und Hohlräume, die sich nur teilweise anschneiden, Stelle für Stelle durch. Du entscheidest je Stelle, mit Vorschau.</span></li>
       <li><b>Speichern</b><span>(Editor, Mehr) Ergebnis als STEP, 3MF oder STL.</span></li>
       <li><b>Video</b><span>(Mehr) Drehansicht als nahtloser Loop oder in freier Länge, als MP4 mit 60 fps oder als GIF.</span></li>
       <li><b>Messen</b><span>(Mehr) Zwei Punkte antippen und den Abstand ablesen.</span></li>
