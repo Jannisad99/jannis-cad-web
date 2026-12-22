@@ -242,7 +242,7 @@ body.no-model #fabs { display: none; }
 .recent .rname { color: var(--text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .recent small { color: var(--muted); font-size: 12px; }
 .recent .rdel { width: 44px; height: 44px; color: var(--muted); flex: none; }
-#empty-state .recent { max-width: 520px; width: 100%; }
+#empty-state .recent, #empty-state .recent-h { max-width: 520px; width: 100%; margin-left: auto; margin-right: auto; }
 
 .mini { padding: 8px 12px; border-radius: 10px; background: rgba(77,163,255,.18); color: var(--accent); font-size: 13px; flex: none; }
 .anim-row { display: flex; align-items: center; gap: 10px; padding: 8px 0 0 26px; font-size: 13px; color: var(--muted); }
@@ -474,3 +474,15 @@ button:disabled { opacity: .4; }
 @media (max-width: 899px) { #bottombar button { flex: 1 1 auto; padding: 8px 2px; font-size: 10.5px; } }
 #er-clear, #cp-restore-all { grid-column: 1 / -1; }
 #sheet-compiler .toggle-row + .export-btns { margin: 8px 0; }
+
+/* start screen: continue where it was closed */
+#restore-box { align-self: stretch; width: 100%; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; }
+#restore-box[hidden] { display: none; }
+.rs-row { display: flex; align-items: center; border-radius: 14px; background: rgba(255,255,255,.05); }
+.rs-row.first { background: color-mix(in srgb, var(--accent) 20%, transparent); border: 1px solid var(--accent); }
+.rs-go { flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 10px 4px 10px 14px; text-align: left; color: var(--text); }
+.rs-go svg { width: 24px; height: 24px; flex: none; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rs-go > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rs-go .rname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs-go small { color: var(--muted); font-size: 12px; }
+.rs-row .rdel { width: 44px; height: 44px; color: var(--muted); flex: none; }
