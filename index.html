@@ -31,6 +31,7 @@
   <button class="fab" id="fab-explode" aria-label="Explosion ein/aus"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
   <button class="fab" id="fab-lock" aria-label="Ansicht für diese Datei sperren"></button>
   <button class="fab" id="fab-spin" aria-label="Automatisch drehen, UI ausblenden"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6 M20 4v5h-5"/></svg></button>
+  <button class="fab" id="fab-more" aria-label="Weitere Ansichtsknöpfe" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button>
 </div>
 
 <div id="spin-bar">
@@ -58,7 +59,7 @@
   <button id="sel-close" aria-label="Auswahl aufheben">✕</button>
 </div>
 
-<div id="measure-chip" hidden></div>
+<div id="measure-chip" hidden><div id="measure-text"></div><button id="measure-close" aria-label="Messen beenden">✕</button></div>
 
 <div id="spot-bar" hidden>
   <div class="spot-head"><span id="spot-n"></span><button id="spot-close" aria-label="Markierung schließen">✕</button></div>
@@ -84,19 +85,28 @@
 
 <nav id="bottombar">
   <button data-action="open"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Öffnen</span></button>
-  <button data-sheet="parts"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Teile/Farben</span></button>
+  <button data-sheet="parts"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Teile</span></button>
   <button data-sheet="editor" class="ed-only"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z M13 7l4 4"/></svg><span>Bearbeiten</span></button>
   <button data-sheet="simplify" class="ed-only"><svg viewBox="0 0 24 24"><path d="M4 18h5l3-12h8 M4 6h5 M15 18h5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Vereinfachen</span></button>
   <button data-sheet="view" class="vw-only"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z M4 7.5 12 12l8-4.5 M12 12v9"/></svg><span>Ansicht</span></button>
   <button data-sheet="explode" class="vw-only"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3"/></svg><span>Explosion</span></button>
-  <button data-sheet="section" class="vw-only"><svg viewBox="0 0 24 24"><path d="M4 20 20 4 M6 6h7v7H6z M11 11h7v7h-7z"/></svg><span>Schnitt</span></button>
-  <button data-sheet="print"><svg viewBox="0 0 24 24"><path d="M6 3h12v5H6z M4 8h16v9H4z M8 14h8v7H8z"/></svg><span>Druck</span></button>
-  <button data-sheet="compiler"><svg viewBox="0 0 24 24"><path d="M8 7 3 12l5 5 M16 7l5 5-5 5 M14 4l-4 16"/></svg><span>Compiler</span></button>
-  <button data-sheet="video" class="vw-only"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg><span>Video</span></button>
-  <button data-action="measure" id="btn-measure"><svg viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z M7 13l2 2 M10 10l2 2 M13 7l2 2"/></svg><span>Messen</span></button>
+  <button data-sheet="print"><svg viewBox="0 0 24 24"><path d="M6 3h12v5H6z M4 8h16v9H4z M8 14h8v7H8z"/></svg><span>Prüfen</span></button>
+  <button data-sheet="more"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg><span>Mehr</span></button>
 </nav>
 
 <div id="sheet-backdrop" hidden></div>
+
+<section class="sheet" id="sheet-more" hidden>
+  <div class="grabber"></div>
+  <div class="sheet-head"><h2>Mehr</h2></div>
+  <div class="more-grid" id="more-grid">
+  <button data-sheet="save" class="ed-only"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg><span>Speichern</span></button>
+    <button data-sheet="section" class="vw-only"><svg viewBox="0 0 24 24"><path d="M4 20 20 4 M6 6h7v7H6z M11 11h7v7h-7z"/></svg><span>Schnitt</span></button>
+    <button data-sheet="video" class="vw-only"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg><span>Video</span></button>
+    <button data-action="measure" id="btn-measure"><svg viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z M7 13l2 2 M10 10l2 2 M13 7l2 2"/></svg><span>Messen</span></button>
+    <button id="btn-help-more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"/></svg><span>Einführung</span></button>
+  </div>
+</section>
 
 <section class="sheet" id="sheet-parts" hidden>
   <div class="grabber"></div>
@@ -161,23 +171,27 @@
 
 <section class="sheet" id="sheet-print" hidden>
   <div class="grabber"></div>
-  <div class="sheet-head"><h2>3D-Druck &amp; Prüfung</h2></div>
+  <div class="sheet-head"><h2>Prüfen</h2></div>
+  <div class="seg check-seg"><button data-sheet="print" class="on">Druck</button><button data-sheet="compiler">Compiler</button></div>
   <div class="seg variant-seg" hidden><button data-v="orig">Original</button><button data-v="rep" class="on">Repariert</button></div>
+  <details class="fold"><summary><span>Einstellungen</span><span id="pr-set-sum" class="fold-val"></span></summary>
   <div class="toggle-row"><span>Material</span><select id="pr-material"></select></div>
   <div class="toggle-row"><span>Drucker</span><select id="pr-printer"></select></div>
   <div class="toggle-row" id="pr-infill-row"><span>Infill</span><select id="pr-infill"></select></div>
   <div class="toggle-row"><span>Überhänge rot zeigen</span><label class="switch"><input type="checkbox" id="tg-overhang"><i></i></label></div>
-  <h3 class="sub-h">Druckoptimierung (Regelwerk)</h3>
-  <div class="toggle-row"><span>Profil</span><select id="pr-rules"></select></div>
+  <div class="toggle-row"><span>Regelwerk</span><select id="pr-rules"></select></div>
   <div class="toggle-row"><span>Regel-Stellen orange zeigen</span><label class="switch"><input type="checkbox" id="tg-rules" checked><i></i></label></div>
   <details class="rule-limits"><summary>Grenzwerte anpassen</summary><div id="pr-rule-fields"></div><button class="text-btn" id="pr-rules-reset">Profilwerte wiederherstellen</button></details>
-  <p class="hint small">Prüft nur, was der Slicer nicht selbst löst: waagrechte runde Löcher (Tropfenform), kleinste Bohrung und Stift, Wände unter einer Linie, Spiel an Fügestellen (im Export), scharfe Innenecken, Überhänge und Brücken in Hohlräumen (Stützen nicht entfernbar), Schrift/Prägung (Strichbreite, Tiefe) und modellierte Gewinde unter M5. Lage wie im Modell, Z = oben.</p>
-  <button class="primary wide" id="btn-export">Export für Claude</button>
-  <button class="secondary wide" id="btn-step-print">Druckteile in Drucklage als STEP</button>
+  </details>
   <div id="pr-total"></div>
   <div id="pr-geo"></div>
+  <button class="primary wide" id="btn-export">Export für Claude</button>
+  <button class="secondary wide" id="btn-step-print">Druckteile in Drucklage als STEP</button>
   <ul id="pr-parts"></ul>
+  <details class="fold"><summary><span>Was wird geprüft?</span></summary>
+  <p class="hint small">Prüft nur, was der Slicer nicht selbst löst: waagrechte runde Löcher (Tropfenform), kleinste Bohrung und Stift, Wände unter einer Linie, Spiel an Fügestellen (im Export), scharfe Innenecken, Überhänge und Brücken in Hohlräumen (Stützen nicht entfernbar), Schrift/Prägung (Strichbreite, Tiefe) und modellierte Gewinde unter M5. Lage wie im Modell, Z = oben.</p>
   <p class="hint small">Schätzung für sichtbare Teile in der Lage wie im Modell (Z oben). Genaue Werte liefert der Slicer. „Drucklage als STEP“ dreht jedes Druckteil in die empfohlene Ausrichtung (wenig Stützen, viel Auflage, nicht hoch und schmal), legt es auf Z = 0 und reiht die Teile mit 6 mm Abstand auf; Zukaufteile und ausgeblendete Teile bleiben weg. Aus einer STEP-Datei werden die echten CAD-Flächen übernommen, sonst das Dreiecksnetz.</p>
+  </details>
 </section>
 
 <section class="sheet" id="sheet-export" hidden>
@@ -226,66 +240,96 @@
   <div class="grabber"></div>
   <div class="sheet-head"><h2>Bearbeiten</h2><button class="text-btn" id="ed-undo">Rückgängig</button></div>
   <p class="hint" id="ed-target">Tippe ein Teil im Modell an.</p>
-  <h3 class="sub-h">Verschieben (mm)</h3>
+  <div class="ed-tools" id="ed-tools" role="tablist" aria-label="Werkzeug"><button data-tool="move" role="tab"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>Bewegen</button><button data-tool="turn" role="tab"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6 M20 4v5h-5"/></svg>Drehen</button><button data-tool="drill" role="tab"><svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 0 .01 0M12 9a3 3 0 1 0 .01 0"/></svg>Bohren</button><button data-tool="edge" role="tab"><svg viewBox="0 0 24 24"><path d="M4 20V10a6 6 0 0 1 6-6h10"/></svg>Kanten</button></div>
+  <div class="ed-pane" data-pane="move">
+  <p class="hint small">Verschieben in mm</p>
   <div class="ed-xyz"><label>X<input type="number" step="0.5" id="ed-dx" value="0"></label><label>Y<input type="number" step="0.5" id="ed-dy" value="0"></label><label>Z<input type="number" step="0.5" id="ed-dz" value="0"></label></div>
   <div class="export-btns"><button class="secondary" id="ed-move">Verschieben</button><button class="secondary" id="ed-bed">Auf Z = 0 legen</button></div>
-  <h3 class="sub-h">Drehen um die Teilmitte</h3>
+  </div>
+  <div class="ed-pane" data-pane="turn" hidden>
+  <p class="hint small">Drehen um die Teilmitte</p>
   <div class="seg" id="ed-rot-axis"><button data-a="x">X</button><button data-a="y">Y</button><button data-a="z" class="on">Z</button></div>
   <div class="ed-row"><label>Winkel<input type="number" step="15" id="ed-deg" value="90"> °</label><button class="secondary" id="ed-rotate">Drehen</button></div>
-  <h3 class="sub-h">Bohrung oder Quader</h3>
+  </div>
+  <div class="ed-pane" data-pane="drill" hidden>
   <div class="seg" id="ed-kind"><button data-k="hole" class="on">Bohrung / Stift</button><button data-k="box">Quader</button></div>
   <div class="seg" id="ed-op"><button data-o="sub" class="on">Abziehen</button><button data-o="add">Hinzufügen</button></div>
   <div class="ed-xyz ed-hole"><label>Ø<input type="number" step="0.1" min="0.1" id="ed-dia" value="3"></label><label>Tiefe<input type="number" step="0.5" min="0.1" id="ed-len" value="5"></label><label class="ed-chk"><input type="checkbox" id="ed-through"> durch</label></div>
   <div class="ed-xyz ed-box" hidden><label>Breite<input type="number" step="0.5" min="0.1" id="ed-bw" value="10"></label><label>Länge<input type="number" step="0.5" min="0.1" id="ed-bl" value="10"></label><label>Höhe<input type="number" step="0.5" min="0.1" id="ed-bh" value="5"></label></div>
+  <div class="pair"><button class="secondary" id="ed-pick">Punkt antippen</button><button class="primary" id="ed-apply">Ausführen</button></div>
+  <details class="fold"><summary><span>Genaue Lage und Richtung</span></summary>
   <div class="toggle-row"><span>Richtung (aus der Fläche heraus)</span><select id="ed-axis"><option value="+z">+Z (oben)</option><option value="-z">−Z (unten)</option><option value="+x">+X</option><option value="-x">−X</option><option value="+y">+Y</option><option value="-y">−Y</option></select></div>
   <div class="ed-xyz"><label>X<input type="number" step="0.5" id="ed-ax"></label><label>Y<input type="number" step="0.5" id="ed-ay"></label><label>Z<input type="number" step="0.5" id="ed-az"></label></div>
-  <div class="export-btns"><button class="secondary" id="ed-pick">Punkt im Modell antippen</button><button class="primary" id="ed-apply">Ausführen</button></div>
   <p class="hint small">Der Punkt liegt auf der Fläche, die Richtung zeigt aus ihr heraus: Abziehen bohrt hinein, Hinzufügen baut nach außen. Die orange Vorschau zeigt das Werkzeug. Verschieben und Drehen behalten die echten CAD-Flächen (Drucklage-Export), Bohrung und Quader rechnen am Dreiecksnetz – das Teil wird danach als Netz exportiert.</p>
-  <h3 class="sub-h">Kanten runden oder anfasen</h3>
+  </details>
+  </div>
+  <div class="ed-pane" data-pane="edge" hidden>
   <div class="seg" id="er-kind"><button data-r="round" class="on">Rundung</button><button data-r="chamfer">Fase</button></div>
   <div class="ed-row"><label><span id="er-size-l">Radius</span><input type="number" step="0.1" min="0.1" id="er-size" value="1"> mm</label><span class="hint small" id="er-count">Keine Kante gewählt</span></div>
   <div class="export-btns"><button class="secondary" id="er-pick">Kanten antippen</button><button class="secondary" id="er-face">Alle Kanten einer Fläche</button><button class="secondary" id="er-clear">Auswahl leeren</button><button class="primary" id="er-apply">Ausführen</button></div>
+  <details class="fold"><summary><span>So geht’s</span></summary>
   <p class="hint small">Nur gerade Kanten zwischen zwei ebenen Flächen. Tippe nahe an eine Kante, um sie zu wählen oder wieder abzuwählen, oder auf eine Fläche, um alle ihre geraden Kanten zu nehmen. Gewählte Kanten sind blau, die orange Vorschau zeigt, was weggenommen (Außenkante) oder aufgefüllt (Innenkante) wird. Bei der Fase ist das Maß die Länge auf beiden Flächen. Das Teil wird danach als Netz exportiert.</p>
-  <div class="export-btns"><button class="secondary" id="ed-save">Als STEP speichern</button><button class="secondary" id="ed-save-stl">Als STL speichern</button><button class="secondary danger" id="ed-reset" style="grid-column: 1 / -1">Alle Änderungen verwerfen</button></div>
+  </details>
+  </div>
+  <details class="fold"><summary><span>Verlauf</span><span id="ed-count" class="fold-val"></span></summary>
   <pre id="ed-log">Noch nichts geändert.</pre>
+  <button class="secondary danger wide" id="ed-reset">Alle Änderungen verwerfen</button>
+  </details>
+  <button class="secondary wide" data-sheet="save">Speichern …</button>
 </section>
 
 <section class="sheet" id="sheet-simplify" hidden>
   <div class="grabber"></div>
-  <div class="sheet-head"><h2>Für Druck vereinfachen</h2><button class="text-btn" id="wz-scan">Neu suchen</button></div>
-  <p class="hint small">Stelle für Stelle: Du wählst, was passiert, siehst die Vorschau und übernimmst – oder überspringst, dann bleibt die Stelle wie sie ist. Nichts wird automatisch geändert. „Unten“ ist die aktuelle Lage (Z nach oben).</p>
-  <div class="toggle-row"><span>Teile</span><select id="wz-part"></select></div>
   <div id="wz-card" class="wz-card"></div>
-  <h3 class="sub-h">Entscheidungen</h3>
-  <ul id="wz-hist" class="wz-hist"></ul>
-  <h3 class="sub-h" id="wz-man-h" hidden>Nicht automatisch machbar</h3>
-  <ul id="wz-man" class="wz-hist"></ul>
+  <div class="wz-foot"><button id="wz-back">‹ Zurück</button><button id="wz-more-btn" aria-expanded="false" aria-controls="wz-more">Mehr ⌄</button></div>
+  <div id="wz-more" hidden>
+    <div id="wz-extra"></div>
+    <div class="toggle-row"><span>Teile</span><select id="wz-part"></select></div>
+    <h3 class="sub-h">Entscheidungen</h3>
+    <ul id="wz-hist" class="wz-hist"></ul>
+    <h3 class="sub-h" id="wz-man-h" hidden>Nicht automatisch machbar</h3>
+    <ul id="wz-man" class="wz-hist"></ul>
+    <button class="secondary wide" id="wz-scan">Übersprungene noch mal zeigen</button>
+    <p class="hint small">Nichts wird automatisch geändert. Übersprungene Stellen bleiben, wie sie sind. „Unten“ ist die aktuelle Lage (Z nach oben).</p>
+  </div>
+</section>
+
+<section class="sheet" id="sheet-save" hidden>
+  <div class="grabber"></div>
+  <div class="sheet-head"><h2>Speichern</h2></div>
+  <p class="hint">Alle sichtbaren Teile mit deinen Änderungen. Die Originaldatei bleibt unverändert.</p>
+  <div class="export-btns"><button class="primary" id="cp-step">Als STEP speichern</button><button class="secondary" id="cp-3mf">Als 3MF</button><button class="secondary" id="cp-stl">Als STL</button><button class="secondary" id="cp-reload" style="grid-column: 1 / -1">STEP schreiben und neu einlesen</button></div>
+  <p class="hint small">Diese STEP-Datei ist facettiert: jedes Dreieck wird eine ebene Fläche. CAD-Programme öffnen sie als Volumenkörper, Rundungen sind aber keine echten Zylinder mehr. Namen und Farben bleiben erhalten.</p>
 </section>
 
 <section class="sheet" id="sheet-compiler" hidden>
   <div class="grabber"></div>
-  <div class="sheet-head"><h2>Compiler</h2><button class="text-btn" id="cp-check">Prüfen</button></div>
+  <div class="sheet-head"><h2>Prüfen</h2><button class="text-btn" id="cp-check">Neu prüfen</button></div>
+  <div class="seg check-seg"><button data-sheet="print">Druck</button><button data-sheet="compiler" class="on">Compiler</button></div>
   <div class="seg variant-seg ed-only" hidden><button data-v="orig">Original</button><button data-v="rep" class="on">Repariert</button></div>
-  <p class="hint vw-only">Prüft jedes Einzelteil als Dreiecksnetz auf Fehler, die beim Slicen und Drucken stören, und auf Wunsch auf Formfehler (Grate, Stufen, Beulen, Details unter 0,4 mm, Rundungen nach unten, nur halb angeschnittene Hohlräume). Hier wird nur geprüft und markiert. Reparieren und Vereinfachen machst du im Editor-Bereich.</p>
-  <p class="hint ed-only">Prüft jedes Einzelteil als Dreiecksnetz auf Fehler, die beim Slicen und Drucken stören, und repariert es auf Wunsch mit dem Skript unten. Das Ergebnis speicherst du als STEP, 3MF oder STL oder liest es gleich neu ein. Oben schaltest du zwischen Original und Repariert um. Die Originaldatei bleibt unverändert.</p>
+  <div class="toggle-row"><span>Auch Formfehler suchen<small class="row-note">Grate, Stufen, Beulen, alles unter 0,4 mm, Rundungen nach unten</small></span><label class="switch"><input type="checkbox" id="cp-form"><i></i></label></div>
+  <div class="export-btns vw-only"><button class="secondary" id="cp-to-editor" style="grid-column: 1 / -1">Im Editor reparieren …</button></div>
+  <div class="export-btns ed-only"><button class="secondary" id="cp-to-wizard" style="grid-column: 1 / -1">Formfehler vereinfachen …</button></div>
+  <div class="export-btns ed-only"><button class="primary" id="cp-fix-all">Alle mit Fehlern reparieren</button><button class="secondary" id="cp-restore-all">Alle Originale</button></div>
+  <div id="cp-summary"></div>
+  <ul id="cp-list"></ul>
+  <div class="export-btns ed-only"><button class="primary" data-sheet="save">Speichern …</button></div>
+  <div class="export-btns"><button class="secondary" id="cp-claude">Export für Claude (Compiler-Auswertung)</button></div>
+  <details class="fold"><summary><span>Einstellungen</span><span class="fold-val ed-only">Reparatur-Skript, Toleranz</span></summary>
   <h3 class="sub-h ed-only">Reparatur-Skript</h3>
   <ul id="cp-steps" class="cp-steps ed-only"></ul>
   <div class="toggle-row"><span>Verschweiß-Toleranz</span><select id="cp-tol"><option value="0.001">0,001 mm</option><option value="0.01" selected>0,01 mm</option><option value="0.05">0,05 mm</option><option value="0.1">0,1 mm</option></select></div>
   <div class="toggle-row"><span>Selbstüberschneidung prüfen (langsam)</span><label class="switch"><input type="checkbox" id="cp-self"><i></i></label></div>
   <div class="toggle-row"><span>Fehlerstellen rot zeigen</span><label class="switch"><input type="checkbox" id="cp-marks" checked><i></i></label></div>
-  <div class="toggle-row"><span>Formfehler suchen (Grate, Stufen, Beulen, alles unter 0,4 mm, Rundungen nach unten, halb angeschnittene Hohlräume) <small>orange</small></span><label class="switch"><input type="checkbox" id="cp-form"><i></i></label></div>
-  <div class="export-btns vw-only"><button class="secondary" id="cp-to-editor" style="grid-column: 1 / -1">Im Editor reparieren oder für den Druck vereinfachen</button></div>
-  <div class="export-btns ed-only"><button class="secondary" id="cp-to-wizard" style="grid-column: 1 / -1">Formfehler Stelle für Stelle vereinfachen …</button></div>
-  <div class="export-btns ed-only"><button class="primary" id="cp-fix-all">Alle mit Fehlern reparieren</button><button class="secondary" id="cp-restore-all">Alle Originale</button></div>
-  <div id="cp-summary"></div>
-  <ul id="cp-list"></ul>
-  <h3 class="sub-h ed-only">Protokoll</h3>
+  </details>
+  <details class="fold ed-only"><summary><span>Protokoll</span></summary>
   <pre id="cp-log" class="ed-only">Noch nichts repariert.</pre>
-  <h3 class="sub-h ed-only">Export (sichtbare Teile, repariert wo vorhanden)</h3>
-  <div class="export-btns ed-only"><button class="primary" id="cp-step">Als STEP speichern</button><button class="secondary" id="cp-reload">STEP schreiben und neu einlesen</button><button class="secondary" id="cp-3mf">Als 3MF speichern</button><button class="secondary" id="cp-stl">Als STL speichern</button></div>
-  <div class="export-btns"><button class="secondary" id="cp-claude">Export für Claude (Compiler-Auswertung)</button></div>
-  <p class="hint">Erzeugt eine Markdown-Datei mit allen Fehlern, ihren Orten in mm und dem Reparaturprotokoll. Häng beim Senden an Claude die Original-STEP mit an.</p>
-  <p class="hint small ed-only">STEP aus dem Compiler ist facettiert: jedes Dreieck wird eine ebene Fläche. CAD-Programme öffnen sie als Volumenkörper, Rundungen sind aber keine echten Zylinder mehr. Namen und Farben bleiben erhalten.</p>
+  </details>
+  <details class="fold"><summary><span>Was wird geprüft?</span></summary>
+  <p class="hint vw-only">Prüft jedes Einzelteil als Dreiecksnetz auf Fehler, die beim Slicen und Drucken stören, und auf Wunsch auf Formfehler (Grate, Stufen, Beulen, Details unter 0,4 mm, Rundungen nach unten, nur halb angeschnittene Hohlräume). Hier wird nur geprüft und markiert. Reparieren und Vereinfachen machst du im Editor-Bereich.</p>
+  <p class="hint ed-only">Prüft jedes Einzelteil als Dreiecksnetz auf Fehler, die beim Slicen und Drucken stören, und repariert es auf Wunsch mit dem Skript unten. Das Ergebnis speicherst du als STEP, 3MF oder STL oder liest es gleich neu ein. Oben schaltest du zwischen Original und Repariert um. Die Originaldatei bleibt unverändert.</p>
+  <p class="hint">Der Export für Claude erzeugt eine Markdown-Datei mit allen Fehlern, ihren Orten in mm und dem Reparaturprotokoll. Häng beim Senden an Claude die Original-STEP mit an.</p>
+  </details>
 </section>
 
 <div id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welcome-h">
@@ -294,22 +338,23 @@
     <h2 id="welcome-h">Willkommen bei Jannis CAD</h2>
     <p class="welcome-lead">Dein CAD-Viewer für Handy und PC: STEP, IGES, BREP und STL öffnen, Teile untersuchen, für den 3D-Druck prüfen und reparieren und als Video zeigen. Alles läuft auf deinem Gerät, nichts wird hochgeladen.</p>
     <ul class="welcome-list">
-      <li><b>Viewer / Editor</b><span>Oben schaltest du zwischen den Bereichen um. Der Viewer zeigt und prüft nur, der Editor ändert: Teile bearbeiten, reparieren und für den Druck vereinfachen. Druck und Compiler gibt es in beiden.</span></li>
+      <li><b>Viewer / Editor</b><span>Oben schaltest du zwischen den Bereichen um. Der Viewer zeigt und prüft nur, der Editor ändert: Teile bearbeiten, reparieren und für den Druck vereinfachen. Prüfen kannst du in beiden.</span></li>
       <li><b>Öffnen</b><span>Datei wählen, zuletzt geöffnete Dateien oder Beispiele. Am PC kannst du Dateien auch ins Fenster ziehen. Das ✕ oben rechts leert die Ansicht.</span></li>
-      <li><b>Teile/Farben</b><span>Baugruppen als Baum, Farbe pro Teil, ein- und ausblenden, transparent schalten. Tippst du ein Teil im Modell an, erscheint ein Menü.</span></li>
-      <li><b>Ansicht</b><span>Standardansichten, Kanten, Röntgen, Hintergrund und Raster. Die runden Knöpfe links: Ansicht zentrieren, 2D/3D, Explosion an/aus, Ansicht für diese Datei sperren (merkt Farben, Kamera, Explosion) und Drehansicht.</span></li>
+      <li><b>Teile</b><span>Baugruppen als Baum, Farbe pro Teil, ein- und ausblenden, transparent schalten. Tippst du ein Teil im Modell an, erscheint ein Menü.</span></li>
+      <li><b>Ansicht</b><span>Standardansichten, Kanten, Röntgen, Hintergrund und Raster. Runde Knöpfe links: Ansicht zentrieren, hinter „⋯“ liegen 2D/3D, Explosion an/aus, Ansicht für diese Datei sperren (merkt Farben, Kamera, Explosion) und Drehansicht.</span></li>
       <li><b>Explosion</b><span>Weite einstellen, pro Teil Auto, X, Y, Z (kombinierbar) oder Fixiert. Mit „Bewegung“ fährt ein Teil in der Drehansicht hin und her. Baugruppen lassen sich trennen.</span></li>
-      <li><b>Schnitt</b><span>Das Modell entlang X, Y oder Z aufschneiden und hineinsehen.</span></li>
-      <li><b>Druck</b><span>Drucker und Material wählen: Außenmaße, Gewicht, Wandstärken, Überhänge, Auflage und Passungen zwischen Teilen. „Export für Claude“ erzeugt eine Korrekturliste. Häng die STEP-Datei mit an.</span></li>
-      <li><b>Compiler</b><span>Prüft jedes Teil auf Netzfehler und repariert sie per Skript. Du kannst zwischen Original und Repariert umschalten. Speichern als STEP, 3MF oder STL, oder gleich neu einlesen.</span></li>
-      <li><b>Bearbeiten</b><span>(Editor) Teile verschieben und drehen, Bohrungen, Stifte und Quader hinzufügen oder abziehen. Rückgängig jederzeit, speichern als STEP oder STL.</span></li>
+      <li><b>Schnitt</b><span>(Mehr) Das Modell entlang X, Y oder Z aufschneiden und hineinsehen.</span></li>
+      <li><b>Prüfen: Druck</b><span>Drucker und Material wählen: Außenmaße, Gewicht, Wandstärken, Überhänge, Auflage und Passungen zwischen Teilen. „Export für Claude“ erzeugt eine Korrekturliste. Häng die STEP-Datei mit an.</span></li>
+      <li><b>Prüfen: Compiler</b><span>Findet Netzfehler und repariert sie im Editor per Skript. Du kannst zwischen Original und Repariert umschalten.</span></li>
+      <li><b>Bearbeiten</b><span>(Editor) Teile verschieben und drehen, Bohrungen, Stifte und Quader hinzufügen oder abziehen. Kanten runden oder anfasen. Rückgängig jederzeit.</span></li>
       <li><b>Vereinfachen</b><span>(Editor) Geht Grate, Mini-Stufen, Beulen, Stellen unter 0,4 mm, Rundungen nach unten und Hohlräume, die sich nur teilweise anschneiden, Stelle für Stelle durch. Du entscheidest je Stelle, mit Vorschau.</span></li>
-      <li><b>Video</b><span>Drehansicht als nahtloser Loop oder in freier Länge, als MP4 mit 60 fps oder als GIF.</span></li>
-      <li><b>Messen</b><span>Zwei Punkte antippen und den Abstand ablesen.</span></li>
+      <li><b>Speichern</b><span>(Editor, Mehr) Ergebnis als STEP, 3MF oder STL.</span></li>
+      <li><b>Video</b><span>(Mehr) Drehansicht als nahtloser Loop oder in freier Länge, als MP4 mit 60 fps oder als GIF.</span></li>
+      <li><b>Messen</b><span>(Mehr) Zwei Punkte antippen und den Abstand ablesen.</span></li>
     </ul>
     <p class="welcome-tip"><b>Bedienung:</b> <span class="touch-only">ein Finger dreht, zwei Finger zoomen und verschieben, die Zurück-Taste schließt Menüs.</span><span class="mouse-only">linke Maustaste dreht, rechte verschiebt, das Mausrad zoomt. Esc schließt Menüs, Strg+O öffnet eine Datei, F11 schaltet auf Vollbild.</span></p>
     <button class="primary wide" id="welcome-ok">Los geht’s</button>
-    <p class="welcome-foot">Diese Einführung findest du jederzeit unter Ansicht → Einführung.</p>
+    <p class="welcome-foot">Diese Einführung findest du jederzeit unter Mehr → Einführung.</p>
   </div>
 </div>
 
